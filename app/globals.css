@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  The palette lives once in tailwind.config.ts. These variables mirror it for the
+  places a raw CSS value is easier, mainly the Recharts fills on the patterns
+  page. InterviewVault is dark only by design, the quiet focused workspace of a
+  personal wiki.
+*/
+:root {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --raised: #263347;
+  --border: #334155;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --insight: #fef3c7;
+
+  --rating-1: #ef4444;
+  --rating-2: #f97316;
+  --rating-3: #eab308;
+  --rating-4: #84cc16;
+  --rating-5: #22c55e;
+
+  --weakness: #ef4444;
+  --strength: #22c55e;
+  --timing: #f59e0b;
+  --recurring: #8b5cf6;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--ink);
+}
+
+/* Stat figures, ratings and day counts line up better in tabular numerals. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin, quiet scrollbars so the vault and long briefs do not shout. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/*
+  Long form content coming back from Claude, the ideal answers and the prep
+  briefs, gets a warmer roomier reading style. A light touch of structure so a
+  brief reads like a document, not a wall of text.
+*/
+.ai-prose {
+  line-height: 1.7;
+  word-break: break-word;
+}
+.ai-prose h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.ai-prose h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+}
+.ai-prose p {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+.ai-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.ai-prose li {
+  margin-bottom: 0.35rem;
+}
+.ai-prose code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+}
+.ai-prose pre {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 0.9rem;
+}
+.ai-prose pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.ai-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
